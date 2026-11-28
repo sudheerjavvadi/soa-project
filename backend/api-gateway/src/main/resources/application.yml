@@ -17,42 +17,42 @@ spring:
 
         # ---- Swagger / API-Docs pass-through routes (no JWT) ----
         - id: auth-service-docs
-          uri: lb://AUTH-SERVICE
+          uri: ${AUTH_SERVICE_URL:lb://AUTH-SERVICE}
           predicates:
             - Path=/auth-service/v3/api-docs
           filters:
             - SetPath=/v3/api-docs
 
         - id: expense-service-docs
-          uri: lb://EXPENSE-SERVICE
+          uri: ${EXPENSE_SERVICE_URL:lb://EXPENSE-SERVICE}
           predicates:
             - Path=/expense-service/v3/api-docs
           filters:
             - SetPath=/v3/api-docs
 
         - id: category-service-docs
-          uri: lb://CATEGORY-SERVICE
+          uri: ${CATEGORY_SERVICE_URL:lb://CATEGORY-SERVICE}
           predicates:
             - Path=/category-service/v3/api-docs
           filters:
             - SetPath=/v3/api-docs
 
         - id: budget-service-docs
-          uri: lb://BUDGET-SERVICE
+          uri: ${BUDGET_SERVICE_URL:lb://BUDGET-SERVICE}
           predicates:
             - Path=/budget-service/v3/api-docs
           filters:
             - SetPath=/v3/api-docs
 
         - id: report-service-docs
-          uri: lb://REPORT-SERVICE
+          uri: ${REPORT_SERVICE_URL:lb://REPORT-SERVICE}
           predicates:
             - Path=/report-service/v3/api-docs
           filters:
             - SetPath=/v3/api-docs
 
         - id: notification-service-docs
-          uri: lb://NOTIFICATION-SERVICE
+          uri: ${NOTIFICATION_SERVICE_URL:lb://NOTIFICATION-SERVICE}
           predicates:
             - Path=/notification-service/v3/api-docs
           filters:
@@ -60,7 +60,7 @@ spring:
 
         # Auth Service routes (public - no JWT needed)
         - id: auth-service-public
-          uri: lb://AUTH-SERVICE
+          uri: ${AUTH_SERVICE_URL:lb://AUTH-SERVICE}
           predicates:
             - Path=/api/auth/login, /api/auth/register
           filters:
@@ -68,7 +68,7 @@ spring:
 
         # Auth Service routes (protected)
         - id: auth-service
-          uri: lb://AUTH-SERVICE
+          uri: ${AUTH_SERVICE_URL:lb://AUTH-SERVICE}
           predicates:
             - Path=/api/auth/**
           filters:
@@ -77,7 +77,7 @@ spring:
 
         # Expense Service
         - id: expense-service
-          uri: lb://EXPENSE-SERVICE
+          uri: ${EXPENSE_SERVICE_URL:lb://EXPENSE-SERVICE}
           predicates:
             - Path=/api/expenses/**
           filters:
@@ -86,7 +86,7 @@ spring:
 
         # Category Service
         - id: category-service
-          uri: lb://CATEGORY-SERVICE
+          uri: ${CATEGORY_SERVICE_URL:lb://CATEGORY-SERVICE}
           predicates:
             - Path=/api/categories/**
           filters:
@@ -95,7 +95,7 @@ spring:
 
         # Budget Service
         - id: budget-service
-          uri: lb://BUDGET-SERVICE
+          uri: ${BUDGET_SERVICE_URL:lb://BUDGET-SERVICE}
           predicates:
             - Path=/api/budgets/**
           filters:
@@ -104,7 +104,7 @@ spring:
 
         # Report Service
         - id: report-service
-          uri: lb://REPORT-SERVICE
+          uri: ${REPORT_SERVICE_URL:lb://REPORT-SERVICE}
           predicates:
             - Path=/api/reports/**
           filters:
@@ -113,7 +113,7 @@ spring:
 
         # Notification Service - internal /send endpoint (no JWT, called by expense-service Feign)
         - id: notification-service-internal
-          uri: lb://NOTIFICATION-SERVICE
+          uri: ${NOTIFICATION_SERVICE_URL:lb://NOTIFICATION-SERVICE}
           predicates:
             - Path=/api/notifications/send
           filters:
@@ -121,7 +121,7 @@ spring:
 
         # Notification Service - all other endpoints require JWT
         - id: notification-service
-          uri: lb://NOTIFICATION-SERVICE
+          uri: ${NOTIFICATION_SERVICE_URL:lb://NOTIFICATION-SERVICE}
           predicates:
             - Path=/api/notifications/**, /ws/**
           filters:
