@@ -1,6 +1,12 @@
 import axios from "axios";
 
-const api = axios.create({ baseURL: "/api", timeout: 15000 });
+// In production (Render), VITE_API_BASE_URL is set to the api-gateway public URL
+// In development, it's empty so the Vite proxy handles /api → localhost:8080
+const BASE = import.meta.env.VITE_API_BASE_URL
+  ? `${import.meta.env.VITE_API_BASE_URL}/api`
+  : "/api";
+
+const api = axios.create({ baseURL: BASE, timeout: 15000 });
 
 api.interceptors.request.use(config => {
   const token = localStorage.getItem("token");
