@@ -50,50 +50,50 @@ set JWT_SECRET=SpendWise-Super-Secret-Key-That-Is-At-Least-256-Bits-Long-For-Sec
 REM ---- 1. Eureka Discovery Server (must start FIRST) ----------------------
 echo [1/8] Starting Eureka Discovery Server on port 8761...
 start "Eureka Discovery Server" cmd /k ^
-    "title Eureka Discovery Server (8761) && java -jar backend\discovery-server\target\discovery-server-1.0.0.jar"
+    "title Eureka Discovery Server (8761) && java -Xms64m -Xmx256m -jar backend\discovery-server\target\discovery-server-1.0.0.jar"
 echo       Waiting 20 s for Eureka to be ready...
 timeout /t 20 /nobreak >nul
 
 REM ---- 2. Auth Service ----------------------------------------------------
 echo [2/8] Starting Auth Service on port 8081...
 start "Auth Service" cmd /k ^
-    "title Auth Service (8081) && java -jar backend\auth-service\target\auth-service-1.0.0.jar --DB_USERNAME=%DB_USERNAME% --DB_PASSWORD=%DB_PASSWORD% --JWT_SECRET=%JWT_SECRET%"
+    "title Auth Service (8081) && java -Xms64m -Xmx256m -jar backend\auth-service\target\auth-service-1.0.0.jar --DB_USERNAME=%DB_USERNAME% --DB_PASSWORD=%DB_PASSWORD% --JWT_SECRET=%JWT_SECRET%"
 timeout /t 8 /nobreak >nul
 
 REM ---- 3. Category Service ------------------------------------------------
 echo [3/8] Starting Category Service on port 8083...
 start "Category Service" cmd /k ^
-    "title Category Service (8083) && java -jar backend\category-service\target\category-service-1.0.0.jar --DB_USERNAME=%DB_USERNAME% --DB_PASSWORD=%DB_PASSWORD% --JWT_SECRET=%JWT_SECRET%"
+    "title Category Service (8083) && java -Xms64m -Xmx256m -jar backend\category-service\target\category-service-1.0.0.jar --DB_USERNAME=%DB_USERNAME% --DB_PASSWORD=%DB_PASSWORD% --JWT_SECRET=%JWT_SECRET%"
 timeout /t 8 /nobreak >nul
 
 REM ---- 4. Expense Service -------------------------------------------------
 echo [4/8] Starting Expense Service on port 8082...
 start "Expense Service" cmd /k ^
-    "title Expense Service (8082) && java -jar backend\expense-service\target\expense-service-1.0.0.jar --DB_USERNAME=%DB_USERNAME% --DB_PASSWORD=%DB_PASSWORD% --JWT_SECRET=%JWT_SECRET%"
+    "title Expense Service (8082) && java -Xms64m -Xmx256m -jar backend\expense-service\target\expense-service-1.0.0.jar --DB_USERNAME=%DB_USERNAME% --DB_PASSWORD=%DB_PASSWORD% --JWT_SECRET=%JWT_SECRET%"
 timeout /t 8 /nobreak >nul
 
 REM ---- 5. Budget Service --------------------------------------------------
 echo [5/8] Starting Budget Service on port 8084...
 start "Budget Service" cmd /k ^
-    "title Budget Service (8084) && java -jar backend\budget-service\target\budget-service-1.0.0.jar --DB_USERNAME=%DB_USERNAME% --DB_PASSWORD=%DB_PASSWORD% --JWT_SECRET=%JWT_SECRET%"
+    "title Budget Service (8084) && java -Xms64m -Xmx256m -jar backend\budget-service\target\budget-service-1.0.0.jar --DB_USERNAME=%DB_USERNAME% --DB_PASSWORD=%DB_PASSWORD% --JWT_SECRET=%JWT_SECRET%"
 timeout /t 8 /nobreak >nul
 
 REM ---- 6. Notification Service --------------------------------------------
 echo [6/8] Starting Notification Service on port 8086...
 start "Notification Service" cmd /k ^
-    "title Notification Service (8086) && java -jar backend\notification-service\target\notification-service-1.0.0.jar --DB_USERNAME=%DB_USERNAME% --DB_PASSWORD=%DB_PASSWORD% --JWT_SECRET=%JWT_SECRET%"
+    "title Notification Service (8086) && java -Xms64m -Xmx256m -jar backend\notification-service\target\notification-service-1.0.0.jar --DB_USERNAME=%DB_USERNAME% --DB_PASSWORD=%DB_PASSWORD% --JWT_SECRET=%JWT_SECRET%"
 timeout /t 8 /nobreak >nul
 
 REM ---- 7. Report Service --------------------------------------------------
 echo [7/8] Starting Report Service on port 8085...
 start "Report Service" cmd /k ^
-    "title Report Service (8085) && java -jar backend\report-service\target\report-service-1.0.0.jar --JWT_SECRET=%JWT_SECRET%"
+    "title Report Service (8085) && java -Xms64m -Xmx256m -jar backend\report-service\target\report-service-1.0.0.jar --JWT_SECRET=%JWT_SECRET%"
 timeout /t 8 /nobreak >nul
 
 REM ---- 8. API Gateway (start LAST - needs all services registered) --------
 echo [8/8] Starting API Gateway on port 8080...
 start "API Gateway" cmd /k ^
-    "title API Gateway (8080) && java -jar backend\api-gateway\target\api-gateway-1.0.0.jar --JWT_SECRET=%JWT_SECRET%"
+    "title API Gateway (8080) && java -Xms64m -Xmx256m -jar backend\api-gateway\target\api-gateway-1.0.0.jar --JWT_SECRET=%JWT_SECRET%"
 timeout /t 15 /nobreak >nul
 
 REM ---- React Frontend ------------------------------------------------------
